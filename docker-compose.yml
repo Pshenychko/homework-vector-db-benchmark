@@ -1,0 +1,25 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: hw_qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: hw_pgvector
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: bench
+      POSTGRES_PASSWORD: bench
+      POSTGRES_DB: bench
+    volumes:
+      - pgvector_data:/var/lib/postgresql/data
+
+volumes:
+  qdrant_data:
+  pgvector_data:

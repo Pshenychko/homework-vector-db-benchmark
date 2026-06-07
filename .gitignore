@@ -1,0 +1,17 @@
+# Data
+data/*.jsonl
+data/*.tsv
+data/*.npy
+data/*.json
+data/chroma_db/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Environment
+.env
+
+# OS
+.DS_Store
